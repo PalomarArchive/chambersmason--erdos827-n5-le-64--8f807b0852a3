@@ -1,0 +1,172 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 827 for five points: n_5 ≤ 64"
+  description: >-
+    Lean 4 proof that every set of 64 points of the Euclidean plane with no
+    four on a circle contains five points whose ten triples never lie on
+    circles of the same radius. In the notation of Erdős Problem 827, where
+    general position means no three points on a line and no four on a circle,
+    this gives n_5 ≤ 64. The proof is a double count over pairs of triples of
+    equal circumradius that share an edge or a vertex. Its geometric input is
+    that at most two further points complete a given pair of points to a
+    triple with a given circumradius. Martínez and Roldán-Pensado (2015) state
+    the stronger bound n_5 ≤ 37. The proof of that bound in the arXiv version
+    of their paper does not treat two triangles that share an edge. This
+    formalization neither proves nor refutes n_5 ≤ 37. An AI agent found and
+    wrote the proof. No human mathematician has reviewed it.
+  authors:
+    - "Mason Chambers"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mason Chambers"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D10"]
+
+sources:
+  - title: "Points defining triangles with distinct circumradii"
+    authors:
+      - "Leonardo Martínez"
+      - "Edgardo Roldán-Pensado"
+    id: "arXiv:1402.6276v1"
+    type: "paper"
+    location: "Acta Math. Hungar. 145 (2015), 136-141; https://arxiv.org/abs/1402.6276"
+    relationship: "adapts"
+    note: >-
+      Theorem 1.2 of the paper states n_4 ≤ 9 and n_5 ≤ 37. This project
+      adapts the method of Section 3 to prove the weaker bound n_5 ≤ 64. It
+      uses the same geometric fact as the paper: three triangles of equal
+      circumradius on a common edge force four points on a circle. The count
+      is different. The proof of n_5 ≤ 37 in arXiv v1 describes the two
+      equal-radius triangles in a 5-point set as sharing one vertex and does
+      not treat triangles that share an edge. REPORT.md explains this. Only
+      arXiv v1 was read. The journal text was not compared.
+    author_endorsement: "not-contacted"
+  - title: "Some problems on elementary geometry"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Austral. Math. Soc. Gaz. 2 (1975), 2-3"
+    relationship: "background"
+    note: >-
+      Poses the problem. Not read directly. The statement and the convention
+      for general position are taken from the quotation in the paper above
+      and from Formal Conjectures.
+  - title: "Erdős Problem #827"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: "maintainer of erdosproblems.com"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/827 and https://www.erdosproblems.com/forum/thread/827"
+    relationship: "background"
+    note: >-
+      Problem page and discussion thread, read on 28 November 2026. The thread
+      gives n_k ≪ k^5, n_4 = 7 and lower bounds such as n_5 ≥ 9. It reports
+      n_5 ≤ 37 as the published upper bound and does not mention a gap. None
+      of the thread's results is used or checked here.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/827.lean"
+    relationship: "builds-on"
+    note: >-
+      Statement file for Erdős Problem 827 in Formal Conjectures. It has no
+      proofs. Challenge.lean restates its definitions with Mathlib alone. We
+      checked in the Formal Conjectures environment at this commit that the
+      restated definitions are equal to the originals by `rfl`.
+  - id: "https://github.com/lefttosolve2/open-math-agents"
+    relationship: "independent"
+    note: >-
+      Contains Lean proofs of n_4 ≤ 9 and of two steps of a reduction of the
+      target n_5 ≤ 37. The third step was open there on 28 November 2026. Not
+      re-checked and not used here.
+  - id: "https://computoergosum.com/en/principia/erdos-827-n4.html"
+    relationship: "independent"
+    note: >-
+      A Lean 4 proof of n_4 = 7, announced in the erdosproblems.com thread on
+      24 September 2026. A different result on the same problem. Not examined
+      and not used here.
+
+status:
+  scope: >-
+    Two theorems are proved. (1) Every set of 64 points of the plane with no
+    four concyclic contains 5 points such that no two different triples of
+    them lie on circles of the same radius. (2) n 5 ≤ 64, where n k is the
+    infimum of the m such that every m-point set in general position (no three
+    collinear, no four concyclic) contains k points with that property. The
+    bound n_5 ≤ 37 is not proved. No lower bound is proved. The variant of the
+    problem in which three collinear points are allowed and a line counts as a
+    circle of infinite radius is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2 (claude-fable-5-2)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        An AI coding agent with a local Lean 4 toolchain and Mathlib. The
+        agent wrote the mathematical argument, the Lean proof, the statement
+        file and this metadata. Lean checked every step.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The task was to prove n 5 ≤ 64 in Lean and to report the gap in the
+        published proof of n_5 ≤ 37.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author set the task, chose where to publish, and approved each
+    public step. The human author did not write or check the mathematics. The
+    agent found the gap in the published argument, derived the corrected count
+    and wrote the Lean proof.
+
+fidelity:
+  divergences: >-
+    The bound proved is 64, not the 37 stated in the source. The main theorem
+    assumes only that no four points are concyclic, which is weaker than
+    general position. The paper redefines general position as no four points
+    on a line or circle and treats a line as a circle of infinite radius; the
+    Lean statement follows Erdős's convention as formalized in Formal
+    Conjectures instead, and says nothing about collinear triples. n k is
+    defined as an infimum, which is 0 for an empty set, so the first theorem
+    carries the content.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    No human review. The agent that wrote the proof also compared the
+    Challenge definitions with Formal Conjectures (equal by `rfl`), read
+    Section 3 of the arXiv version of the paper against REPORT.md, and ran
+    `lake comparator` locally without its sandbox (accepted by the Lean
+    kernel, nanoda and con-ron). These are checks by the author's own tools,
+    not an independent review.
+
+alignment:
+  namespace: "Erdos827"
+  statements:
+    - source: "Martínez and Roldán-Pensado, Theorem 1.2, second part (n_5 ≤ 37)"
+      lean: "Erdos827.n_five_le_sixty_four"
+      module: "Challenge"
+      status: "adapted: weaker bound"
+      note: >-
+        Proves n 5 ≤ 64 for Erdős's convention of general position. The source
+        states 37.
+    - source: "Martínez and Roldán-Pensado, Section 3 (method)"
+      lean: "Erdos827.exists_five_distinct_circumradii"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        The membership statement behind the bound: 64 points with no four
+        concyclic contain 5 points with distinct circumradii.
+
+acknowledgements: >-
+  Mathlib; Formal Conjectures (Google DeepMind) for the formal statement of
+  Erdős Problem 827; the Palomar starter template for the repository layout
+  and the two scripts in scripts/; erdosproblems.com.
